@@ -1,0 +1,6 @@
+/vendor/
+/.phpunit.result.cache
+/coverage/
+
+# Internal design notes (Pro details), not for the public repository
+/docs/superpowers/

@@ -1,0 +1,17 @@
+includes:
+	- vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+	level: 6
+	phpVersion: 80000
+	paths:
+		- includes
+		- admin
+		- uninstall.php
+		- wp-nextgen-migration.php
+	bootstrapFiles:
+		- tests/phpstan-bootstrap.php
+	treatPhpDocTypesAsCertain: false
+	ignoreErrors:
+		# Array shapes for wpdb rows / decoded JSON are intentionally loose.
+		- identifier: missingType.iterableValue

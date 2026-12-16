@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Integration tests run inside a real, disposable WordPress install.
+	Set WPNGM_WP_PATH to its root (must contain wp-config.php pointing at a throwaway
+	database), with this plugin present in wp-content/plugins/wp-nextgen-migration.
+	NEVER point this at a real site: tests truncate plugin tables and run uninstall.
+-->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+	bootstrap="tests/Integration/bootstrap.php"
+	colors="true"
+	failOnWarning="true"
+	executionOrder="default">
+	<testsuites>
+		<testsuite name="integration">
+			<file>tests/Integration/ActivationTest.php</file>
+			<file>tests/Integration/StorageBackendsTest.php</file>
+			<file>tests/Integration/RestAndAdminTest.php</file>
+			<file>tests/Integration/BackupEngineTest.php</file>
+			<file>tests/Integration/ImportApiTest.php</file>
+			<file>tests/Integration/MigrationTest.php</file>
+			<file>tests/Integration/RestoreTest.php</file>
+			<file>tests/Integration/ProGatingTest.php</file>
+			<file>tests/Integration/ScheduleTest.php</file>
+			<file>tests/Integration/RemoteStorageTest.php</file>
+			<file>tests/Integration/UninstallTest.php</file>
+		</testsuite>
+	</testsuites>
+</phpunit>
